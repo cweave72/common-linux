@@ -16,3 +16,9 @@ target_link_libraries(
     PRIVATE
     logprint
 )
+
+# Command line tool. Set -DFPGA_REG_BUILD_TOOL=OFF to build only the library.
+option(FPGA_REG_BUILD_TOOL "Build the fpga_reg command line tool" ON)
+if(FPGA_REG_BUILD_TOOL)
+    add_subdirectory(tool)
+endif()

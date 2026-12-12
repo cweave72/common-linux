@@ -1,6 +1,6 @@
 /*******************************************************************************
  *  @file: fpga_reg.c
- *  
+ *
  *  @brief: Library for register-level FPGA access.
 *******************************************************************************/
 #include <sys/mman.h>
@@ -9,26 +9,50 @@
 #include "logprint.h"
 #include "fpga_reg.h"
 
+/** @brief Pointer to the register at offset from the register base. */
 #define REG_ADDR(reg, offset)\
-    (volatile uint32_t *)((uint8_t *)(reg)->map_base + (offset));
+    ((volatile uint32_t *)((uint8_t *)(reg)->map_base + \
+        (reg)->reg_offset + (offset)))
 
 /******************************************************************************
-    next_pow2
+    check_access
 *//**
-    @brief Round the input up to the next power of 2.
+    @brief Checks that an access of len words at offset is aligned and stays
+    in the register space.
+    @return -EINVAL on error.
 ******************************************************************************/
-static uint32_t
-next_pow2(uint32_t x)
+static int
+check_access(fpga_reg_t *reg, uint32_t offset, uint32_t len, bool keyhole)
 {
-    if (x == 0) return 1;
+    uint64_t end;
 
-    x--;
-    x |= x >> 1;
-    x |= x >> 2;
-    x |= x >> 4;
-    x |= x >> 8;
-    x |= x >> 16;
-    return x + 1;
+    if ((offset & 0x3) != 0)
+    {
+        LOGPRINT_ERROR("offset must be 32-bit aligned (0x%08x).\n", offset);
+        return -EINVAL;
+    }
+
+    if (len == 0)
+    {
+        LOGPRINT_ERROR("len must be 1 or more.\n");
+        return -EINVAL;
+    }
+
+    /* Keyhole access uses one register. Use 64 bits to prevent overflow. */
+    end = (uint64_t)offset + (keyhole ? 1 : (uint64_t)len) * 4;
+    if (end > reg->size)
+    {
+        LOGPRINT_ERROR("Access would over-run register space: "
+            "base_addr=0x%08x, size=%u, offset=0x%08x, len=%u, keyhole=%d\n",
+            reg->base_addr,
+            reg->size,
+            offset,
+            len,
+            keyhole);
+        return -EINVAL;
+    }
+
+    return 0;
 }
 
 /******************************************************************************
@@ -50,136 +74,111 @@ fpga_reg_readArray32(
     uint32_t len,
     bool keyhole)
 {
-    off_t page_offset;
     volatile uint32_t *reg_base;
+    int ret;
 
-    if (offset & 0x3 != 0)
+    ret = check_access(reg, offset, len, keyhole);
+    if (ret != 0)
     {
-        LOGPRINT_ERROR("offset must be 32-bit aligned (0x%08x).", offset);
-        return -EINVAL;
+        return ret;
     }
 
-    /* Check that the length will not extend past the register space. */
-    if (!keyhole)
-    {
-        uint32_t end_req_addr = reg->base_addr + offset + (len-1)*4;
-        uint32_t end_addr = reg->base_addr + reg->map_size - 4;
-
-        if (end_req_addr > end_addr)
-        {
-            LOGPRINT_ERROR("Read would over-run register space: "
-                "base_addr=0x%08x, offset=%u, len=%u, "
-                "map_size=%u, end_req_addr=0x%08x, end_addr=0x%08x",
-                reg->base_addr, 
-                offset,
-                len,
-                reg->map_size,
-                end_req_addr,
-                end_addr);
-            return -EINVAL;
-        }
-    }
-
-    /* Compute the initial offset. */
-    page_offset = (reg->base_addr + offset) & reg->map_mask;
-    reg_base = REG_ADDR(reg, page_offset);
+    reg_base = REG_ADDR(reg, offset);
 
     for (uint32_t i = 0; i < len; i++)
     {
-        dest[i] = reg_base[i*4];
+        dest[i] = reg_base[keyhole ? 0 : i];
     }
 
     return 0;
 }
 
-///******************************************************************************
-//    [docimport fpga_reg_read32]
-//*//**
-//    @brief Reads a 32-bit register.
-//    @param[in] reg  fpga_reg_t object.
-//    @param[in] offset  Register offset from base.
-//    @param[out] val  The value read.
-//    @return -EINVAL on error.
-//******************************************************************************/
-//int
-//fpga_reg_read32(fpga_reg_t *reg, uint32_t offset, uint32_t *val)
-//{
-//    off_t page_offset;
-//    volatile uint32_t *reg;
-//
-//    if (offset & 0x3 != 0)
-//    {
-//        LOGPRINT_ERROR("offset must be 32-bit aligned (0x%08x).", offset);
-//        return -EINVAL;
-//    }
-//
-//    page_offset = (reg->base_addr + offset) & reg->map_mask;
-//
-//    /* Build the pointer to the requested memory. */
-//    reg = REG_ADDR(reg, page_offset);
-//    *val = reg[0];
-//    return 0;
-//}
-
 /******************************************************************************
-    [docimport fpga_reg_write32]
+    [docimport fpga_reg_writeArray32]
 *//**
-    @brief Writes a 32-bit register.
+    @brief Writes an array of 32-bit registers.
     @param[in] reg  fpga_reg_t object.
     @param[in] offset  Register offset from base.
-    @param[in] val  Value to write.
+    @param[in] src  Source array.
+    @param[in] len  Number of words to write.
+    @param[in] keyhole  Perform keyhole writes (do not increment offset).
     @return -EINVAL on error.
 ******************************************************************************/
 int
-fpga_reg_write32(fpga_reg_t *reg, uint32_t offset, uint32_t val)
+fpga_reg_writeArray32(
+    fpga_reg_t *reg,
+    uint32_t offset,
+    const uint32_t *src,
+    uint32_t len,
+    bool keyhole)
 {
-    off_t page_offset;
-    volatile uint32_t *_reg;
+    volatile uint32_t *reg_base;
+    int ret;
 
-    if (offset & 0x3 != 0)
+    ret = check_access(reg, offset, len, keyhole);
+    if (ret != 0)
     {
-        LOGPRINT_ERROR("offset must be 32-bit aligned (0x%08x).", offset);
-        return -EINVAL;
+        return ret;
     }
 
-    page_offset = (reg->base_addr + offset) & reg->map_mask;
+    reg_base = REG_ADDR(reg, offset);
 
-    /* Build the pointer to the requested memory. */
-    _reg = REG_ADDR(reg, page_offset);
-    _reg[0] = val;
+    for (uint32_t i = 0; i < len; i++)
+    {
+        reg_base[keyhole ? 0 : i] = src[i];
+    }
+
     return 0;
 }
 
 /******************************************************************************
-    [docimport fpga_reg_init]
+    [docimport fpga_reg_init_dev]
 *//**
-    @brief Initializes an fpga_reg object for use.
+    @brief Initializes an fpga_reg object with a specified device or file.
     @param[in] reg  fpga_reg_t object (uninitialized).
-    @param[in] base_addr  Register base address.
-    @param[in] size  Regiser space size. If not a power of 2, will be rounded up
-    to the next power of 2.
+    @param[in] dev  Path of the device or file to map (e.g. /dev/mem).
+    @param[in] base_addr  Register base address (offset in dev).
+    @param[in] size  Register space size (bytes).
+    @return 0 on success, negative errno on error.
 ******************************************************************************/
 int
-fpga_reg_init(fpga_reg_t *reg, uint32_t base_addr, uint32_t size)
+fpga_reg_init_dev(
+    fpga_reg_t *reg,
+    const char *dev,
+    uint32_t base_addr,
+    uint32_t size)
 {
-    uint32_t size_nextPow2 = next_pow2(size);
-    
-    reg->fd = open("/dev/mem", O_RDWR | O_SYNC);
-    if (reg->fd == -1)
+    long page_size = sysconf(_SC_PAGESIZE);
+    int err;
+
+    /* Set safe values first. fpga_reg_deinit() can then run at any time. */
+    reg->fd = -1;
+    reg->map_base = MAP_FAILED;
+
+    if (size == 0)
     {
-        LOGPRINT_ERROR("Error opening /dev/mem. (%d).", reg->fd);
-        return -1;
+        LOGPRINT_ERROR("size must be 1 or more.\n");
+        return -EINVAL;
     }
 
-    reg->size = size;
-    reg->map_size = size_nextPow2;
-    reg->map_mask = reg->map_size - 1;
     reg->base_addr = base_addr;
+    reg->size = size;
 
-    /* Create page base and offset. */
-    reg->page_base = base_addr & (~reg->map_mask);
+    /* mmap needs a page-aligned offset. Map from the page that holds
+       base_addr. Extend the length to a page boundary. */
+    reg->page_base = (off_t)(base_addr & ~((uint32_t)page_size - 1));
+    reg->reg_offset = base_addr - (uint32_t)reg->page_base;
+    reg->map_size = (uint32_t)(((uint64_t)reg->reg_offset + size +
+        page_size - 1) & ~((uint64_t)page_size - 1));
 
-    /* Now mmap the address in memory. */
+    reg->fd = open(dev, O_RDWR | O_SYNC);
+    if (reg->fd == -1)
+    {
+        err = errno;
+        LOGPRINT_ERROR("Error opening %s: %s.\n", dev, strerror(err));
+        return -err;
+    }
+
     reg->map_base = mmap(
         NULL,
         reg->map_size,
@@ -190,21 +189,37 @@ fpga_reg_init(fpga_reg_t *reg, uint32_t base_addr, uint32_t size)
 
     if (reg->map_base == MAP_FAILED)
     {
-        perror("mmap");
+        err = errno;
+        LOGPRINT_ERROR("Error on mmap (%s): base_addr=0x%08x, size=%u, "
+            "map_size=%u, page_base=0x%08x\n",
+            strerror(err), base_addr, size, reg->map_size,
+            (unsigned int)reg->page_base);
         fpga_reg_deinit(reg);
-        LOGPRINT_ERROR("Error on mmap: base_addr=0x%08x, size=%u, "
-            "map_size=%u; page_base=0x%08x",
-            base_addr, size, reg->map_size, (unsigned int)reg->page_base);
-        return -1;
+        return -err;
     }
 
-    LOGPRINT_INFO("Mapped memory:\n"
-        "   base_addr=0x%08x\n"
-        "   size=%u, size_aligned=%u\n"
-        "   page_base=0x%08x\n",
-        base_addr, size, reg->map_size, (unsigned int)reg->page_base);
+    LOGPRINT_DEBUG("Mapped memory:\n"
+        "   dev=%s\n"
+        "   base_addr=0x%08x, size=%u\n"
+        "   page_base=0x%08x, map_size=%u\n",
+        dev, base_addr, size, (unsigned int)reg->page_base, reg->map_size);
 
     return 0;
+}
+
+/******************************************************************************
+    [docimport fpga_reg_init]
+*//**
+    @brief Initializes an fpga_reg object for use. Maps /dev/mem.
+    @param[in] reg  fpga_reg_t object (uninitialized).
+    @param[in] base_addr  Register base address.
+    @param[in] size  Register space size (bytes).
+    @return 0 on success, negative errno on error.
+******************************************************************************/
+int
+fpga_reg_init(fpga_reg_t *reg, uint32_t base_addr, uint32_t size)
+{
+    return fpga_reg_init_dev(reg, "/dev/mem", base_addr, size);
 }
 
 /******************************************************************************
@@ -219,6 +234,11 @@ fpga_reg_deinit(fpga_reg_t *reg)
     if (reg->map_base != MAP_FAILED)
     {
         munmap(reg->map_base, reg->map_size);
+        reg->map_base = MAP_FAILED;
     }
-    close(reg->fd);
+    if (reg->fd != -1)
+    {
+        close(reg->fd);
+        reg->fd = -1;
+    }
 }
