@@ -1,0 +1,188 @@
+2026-11-25 10:40:18,798: [DEBUG ] docsync <plugin.py:66>: Docsync running. Got buffer number 4: /home/cdweave/git_personal/common-linux/fpga_reg/src/fpga_reg.c
+2026-11-25 10:40:18,805: [DEBUG ] docsync <plugin.py:92>: Found header buffer: 1 /home/cdweave/git_personal/common-linux/fpga_reg/include/fpga_reg.h
+2026-11-25 10:40:18,805: [DEBUG ] docsync <plugin.py:106>: Searching source file fpga_reg.c
+2026-11-25 10:40:18,805: [DEBUG ] docsync.docsync <docsync.py:51>: start=701
+2026-11-25 10:40:18,805: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_init
+2026-11-25 10:40:18,805: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_deinit
+2026-11-25 10:40:18,805: [DEBUG ] docsync.docsync <docsync.py:61>: end=2434
+2026-11-25 10:40:18,806: [DEBUG ] docsync <plugin.py:116>: Searching header file.
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 0: 0, /*******************************************************************************
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 81: 1,  *  @file: fpga_reg.h
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 103: 2,  *   
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 109: 3,  *  @brief: Header defining FPGA register-based access object.
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 172: 4, *******************************************************************************/
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 253: 5, #ifndef FPGA_REG_H
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 272: 6, #define FPGA_REG_H
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 291: 7, 
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 292: 8, #include <stdint.h>
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 312: 9, #include <fcntl.h>
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 331: 10, #include <stdlib.h>
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 351: 11, #include <sys/mman.h>
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 373: 12, #include <unistd.h>
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 393: 13, 
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 394: 14, /** @brief FPGA register object.
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 427: 15, */
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 430: 16, typedef struct fpge_reg_t
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 456: 17, {
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 458: 18,     uint32_t base_addr
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 481: 19,     uint32_t size;
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 500: 20,     off_t page_base;    
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 525: 21,     int fd;
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 537: 22,     void *map_base;
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 557: 23,     uint32_t map_mask;
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 580: 24,     uint32_t map_size;
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 603: 25, 
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 604: 26, } fpge_reg_t;
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 618: 27, 
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 619: 28, #endif
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:102>: No matches found, searching for closing #endif.
+2026-11-25 10:40:18,806: [DEBUG ] docsync.docsync <docsync.py:107>: Found #endif at line index 28. Insert header at line 27
+2026-11-25 11:11:46,391: [DEBUG ] docsync <plugin.py:66>: Docsync running. Got buffer number 4: /home/cdweave/git_personal/common-linux/fpga_reg/src/fpga_reg.c
+2026-11-25 11:11:46,396: [DEBUG ] docsync <plugin.py:92>: Found header buffer: 1 /home/cdweave/git_personal/common-linux/fpga_reg/include/fpga_reg.h
+2026-11-25 11:11:46,396: [DEBUG ] docsync <plugin.py:106>: Searching source file fpga_reg.c
+2026-11-25 11:11:46,396: [DEBUG ] docsync.docsync <docsync.py:51>: start=860
+2026-11-25 11:11:46,396: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_read32
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_write32
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_init
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_deinit
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:61>: end=4275
+2026-11-25 11:11:46,397: [DEBUG ] docsync <plugin.py:116>: Searching header file.
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:51>: start=577
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_init
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_deinit
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:61>: end=1178
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 0: 0, /*******************************************************************************
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 81: 1,  *  @file: fpga_reg.h
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 103: 2,  *   
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 109: 3,  *  @brief: Header defining FPGA register-based access object.
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 172: 4, *******************************************************************************/
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 253: 5, #ifndef FPGA_REG_H
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 272: 6, #define FPGA_REG_H
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 291: 7, 
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 292: 8, #include <stdint.h>
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 312: 9, #include <fcntl.h>
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 331: 10, #include <stdlib.h>
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 351: 11, 
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 352: 12, /** @brief FPGA register object.
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 385: 13, */
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 388: 14, typedef struct fpge_reg_t
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 414: 15, {
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 416: 16,     uint32_t base_addr
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 439: 17,     uint32_t size;
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 458: 18,     off_t page_base;    
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 483: 19,     int fd;
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 495: 20,     void *map_base;
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 515: 21,     uint32_t map_mask;
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 538: 22,     uint32_t map_size;
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 561: 23, 
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 562: 24, } fpge_reg_t;
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 576: 25, 
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 577: 26, /******************************************************************************
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 657: 27,     [docexport fpga_reg_init]
+2026-11-25 11:11:46,397: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 687: 28, *//**
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 693: 29,     @brief Initializes an fpga_reg object for use.
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 744: 30, ******************************************************************************/
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 824: 31, int
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 828: 32, fpga_reg_init(fpga_reg_t *reg, uint32_t base_addr, uint32_t size);
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 895: 33, 
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 896: 34, /******************************************************************************
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 976: 35,     [docexport fpga_reg_deinit]
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1008: 36, *//**
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1014: 37,     @brief Un-initializes an fpga_reg object.
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1060: 38, ******************************************************************************/
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1140: 39, void
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1145: 40, fpga_reg_deinit(fpga_reg_t *reg);
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1179: 41, #endif
+2026-11-25 11:11:46,398: [DEBUG ] docsync.docsync <docsync.py:99>: Header replacement lines: start=26; end=41
+2026-11-25 11:13:40,908: [DEBUG ] docsync <plugin.py:66>: Docsync running. Got buffer number 1: /home/cdweave/git_personal/common-linux/fpga_reg/include/fpga_reg.h
+2026-11-25 11:13:40,909: [ERROR ] docsync <plugin.py:75>: Docsync: Not a C file (.h).
+2026-11-25 11:13:52,039: [DEBUG ] docsync <plugin.py:66>: Docsync running. Got buffer number 1: /home/cdweave/git_personal/common-linux/fpga_reg/include/fpga_reg.h
+2026-11-25 11:13:52,039: [ERROR ] docsync <plugin.py:75>: Docsync: Not a C file (.h).
+2026-11-25 11:15:05,575: [DEBUG ] docsync <plugin.py:66>: Docsync running. Got buffer number 4: /home/cdweave/git_personal/common-linux/fpga_reg/src/fpga_reg.c
+2026-11-25 11:15:05,582: [DEBUG ] docsync <plugin.py:92>: Found header buffer: 1 /home/cdweave/git_personal/common-linux/fpga_reg/include/fpga_reg.h
+2026-11-25 11:15:05,583: [DEBUG ] docsync <plugin.py:106>: Searching source file fpga_reg.c
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:51>: start=860
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_read32
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_write32
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_init
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_deinit
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:61>: end=4527
+2026-11-25 11:15:05,583: [DEBUG ] docsync <plugin.py:116>: Searching header file.
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:51>: start=577
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_read32
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_write32
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_init
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:55>: Found function: fpga_reg_deinit
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:61>: end=2353
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 0: 0, /*******************************************************************************
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 81: 1,  *  @file: fpga_reg.h
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 103: 2,  *   
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 109: 3,  *  @brief: Header defining FPGA register-based access object.
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 172: 4, *******************************************************************************/
+2026-11-25 11:15:05,583: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 253: 5, #ifndef FPGA_REG_H
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 272: 6, #define FPGA_REG_H
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 291: 7, 
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 292: 8, #include <stdint.h>
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 312: 9, #include <fcntl.h>
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 331: 10, #include <stdlib.h>
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 351: 11, 
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 352: 12, /** @brief FPGA register object.
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 385: 13, */
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 388: 14, typedef struct fpge_reg_t
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 414: 15, {
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 416: 16,     uint32_t base_addr
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 439: 17,     uint32_t size;
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 458: 18,     off_t page_base;    
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 483: 19,     int fd;
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 495: 20,     void *map_base;
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 515: 21,     uint32_t map_mask;
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 538: 22,     uint32_t map_size;
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 561: 23, 
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 562: 24, } fpge_reg_t;
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 576: 25, 
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 577: 26, /******************************************************************************
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 657: 27,     [docexport fpga_reg_read32]
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 689: 28, *//**
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 695: 29,     @brief Reads a 32-bit register.
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 731: 30,     @param[in] reg  fpga_reg_t object.
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 770: 31,     @param[in] offset  Register offset from base.
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 820: 32,     @param[out] val  The value read.
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 857: 33,     @return -EINVAL on error.
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 887: 34, ******************************************************************************/
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 967: 35, int
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 971: 36, fpga_reg_read32(fpga_reg_t *reg, uint32_t offset, uint32_t *val);
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1037: 37, 
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1038: 38, /******************************************************************************
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1118: 39,     [docexport fpga_reg_write32]
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1151: 40, *//**
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1157: 41,     @brief Writes a 32-bit register.
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1194: 42,     @param[in] reg  fpga_reg_t object.
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1233: 43,     @param[in] offset  Register offset from base.
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1283: 44,     @param[in] val  Value to write.
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1319: 45,     @return -EINVAL on error.
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1349: 46, ******************************************************************************/
+2026-11-25 11:15:05,584: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1429: 47, int
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1433: 48, fpga_reg_write32(fpga_reg_t *reg, uint32_t offset, uint32_t val);
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1499: 49, 
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1500: 50, /******************************************************************************
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1580: 51,     [docexport fpga_reg_init]
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1610: 52, *//**
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1616: 53,     @brief Initializes an fpga_reg object for use.
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1667: 54,     @param[in] reg  fpga_reg_t object (uninitialized).
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1722: 55,     @param[in] base_addr  Register base address.
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1771: 56,     @param[in] size  Regiser space size. If not a power of 2, will be rounded up
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1852: 57,     to the next power of 2.
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1880: 58, ******************************************************************************/
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1960: 59, int
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 1964: 60, fpga_reg_init(fpga_reg_t *reg, uint32_t base_addr, uint32_t size);
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 2031: 61, 
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 2032: 62, /******************************************************************************
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 2112: 63,     [docexport fpga_reg_deinit]
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 2144: 64, *//**
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 2150: 65,     @brief Un-initializes an fpga_reg object.
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 2196: 66,     @param[in] reg  fpga_reg_t object.
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 2235: 67, ******************************************************************************/
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 2315: 68, void
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 2320: 69, fpga_reg_deinit(fpga_reg_t *reg);
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:75>: index entry = 2354: 70, #endif
+2026-11-25 11:15:05,585: [DEBUG ] docsync.docsync <docsync.py:99>: Header replacement lines: start=26; end=70
